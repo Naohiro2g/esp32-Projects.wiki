@@ -19,6 +19,7 @@ It just works at 3.3V from ESP32 module but it's better to use external power so
 ## Code
 
 https://docs.micropython.org/en/latest/esp32/quickref.html#neopixel-driver
+
 https://micropython-docs-ja.readthedocs.io/ja/latest/esp32/quickref.html#neopixel-driver
 
 ```
