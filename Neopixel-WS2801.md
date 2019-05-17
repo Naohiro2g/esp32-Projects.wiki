@@ -11,7 +11,7 @@ It just works at 3.3V from ESP32 module but it's better to use external power so
 
 ## Potential problem about the power supply voltage
 
-1. The blue LED need 3.2-3.4V according to the datasheet. You might be in trouble someday with different lot of the WS2801.
+1. The blue LED needs 3.2-3.4V according to the datasheet. You might be in trouble someday with different lot of the WS2801.
 2. If Vcc was 5.0V, control signal needs 70% of Vcc, which is 3.5V. It means 3.3V output from ESP32 is not sufficient.
 3. 4.7V as Vcc is at the highest and suitable voltage for 3.3V data input.
 4. A diode at the power line can drop 0.5V-1V from 5V, 4-4.7V would be enough for the blue LED, too.
