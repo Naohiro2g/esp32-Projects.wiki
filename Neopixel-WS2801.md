@@ -4,7 +4,7 @@ WS2801 |ESP32  |external power
 -------|-------|--------------
 GND    |GND    |
 DIN    |IO0    |
-4-7VDC |(3.3V) |3.3V or 5.0V
+4-7VDC |(3.3V) |3.3V or 5.0V (4-4.7V)
 GND    |       |GND
 
 It just works at 3.3V from ESP32 module but it's better to use external power source. BTW, its brightness is too high even at 3.3V.
