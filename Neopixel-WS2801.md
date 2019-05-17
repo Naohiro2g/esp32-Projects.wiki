@@ -3,7 +3,7 @@
 WS2801 |ESP32  |external power 
 -------|-------|--------------
 GND    |GND    |
-DIN    |IO0    |
+DIN    |IO23   |
 4-7VDC |(3.3V) |3.3V or 5.0V (4-4.7V)
 GND    |       |GND
 
@@ -26,8 +26,8 @@ https://micropython-docs-ja.readthedocs.io/ja/latest/esp32/quickref.html#neopixe
 from machine import Pin
 from neopixel import NeoPixel
 
-pin = Pin(0, Pin.OUT)   # set GPIO0 to output to drive NeoPixels
-np = NeoPixel(pin, 8)   # create NeoPixel driver on GPIO0 for 8 pixels
+pin = Pin(23, Pin.OUT)  # set GPIO23 to output to drive NeoPixels
+np = NeoPixel(pin, 23)   # create NeoPixel driver on GPIO23 for 8 pixels
 np[0] = (255, 255, 255) # set the first pixel to white
 np.write()              # write data to all pixels
 
