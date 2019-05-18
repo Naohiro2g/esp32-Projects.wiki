@@ -52,18 +52,18 @@ np.write()
 ### 関数定義をコピペで？
 
 ```
-from time import sleep_ms
+import time
 c = (255,255,255)
 n=8
 t=25
-def demo(c=(255,255,255), n=8, t=25):
+def wipe(n=8, c=(255,255,255), t=25):
     while True:
         for i in range(n):
             for j in range(n):
                 np[j] = (0, 0, 0)
-            np[i % n] = (c[0], c[1], c[2])
+            np[i] = (c[0], c[1], c[2])
             np.write()
-            sleep_ms(t)
+            time.sleep_ms(t)
 ```
 
 ```
@@ -75,20 +75,50 @@ def clear(n=8):
 ```
 
 
+```
+def wheel(pos):
+    if pos < 85:
+        return (pos * 3, 255 - pos * 3, 0)
+    elif pos < 170:
+        pos -= 85
+        return (255 - pos * 3, 0, pos * 3)
+    else:
+        pos -= 170
+        return (0, pos * 3, 255 - pos * 3)
+
+def rainbow(n=8, freq=100, br=20, t=2):
+    while True:
+        for j in range(256):
+            for i in range(n):
+                r,g,b = wheel((int(i * (freq * 2.56 ) / n) + j) % 255)
+                np[i] = (int(r * br / 100.0), int(g * br / 100.0), int(b * br / 100.0))
+            np.write()
+            time.sleep_ms(t)
+
+```
+
+
+
+
 ## how to run
 
 ```
-demo()
-demo((0,0,255), 16)
+rainbow()
+rainbow(n=8,freq=100,br=10,t=1)
+rainbow(n=16,freq=2,br=10,t=1)
+
+wipe()
+wipe(16, (0,0,255))
 c = (255,0,0)
 n=12
-demo(c,n,t)
-demo(n=16)
-demo(t=100)
-demo(c,12,50)
-数値指定の引数の後に指定なし引数を書くとエラー。Non-keyword arg after keyword arg causes an error.
-x  demo(c,n=16,t)
-o  demo(c,n=12)
+wipe(n,c,t)
+wipe(n=16)
+wipe(t=100)
+wipe(12,c,50)
+数値指定の引数の後に指定なし引数を書くとエラー。
+Non-keyword arg after keyword arg causes an error.
+x  wipe(n=16,t)
+o  wipe(n=12)
 ```
 
 インデント付きのテキストを貼り付ける場合は、ペーストモードでないとダメ。ctrl-eで入り、ctrl-dで抜ける。
