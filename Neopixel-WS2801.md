@@ -63,7 +63,7 @@ def demo(c=(255,255,255), n=8, t=25):
                 np[j] = (0, 0, 0)
             np[i % n] = (c[0], c[1], c[2])
             np.write()
-            time.sleep_ms(t)
+            sleep_ms(t)
 ```
 
 ```
