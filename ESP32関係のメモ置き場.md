@@ -1,16 +1,20 @@
-ESP32関係の情報を集約します。
+## ESP32関係の情報を集約します。
+
+### MicroPythonドキュメント
+
+ - [esp32クイックリファレンス](https://docs.micropython.org/en/latest/esp32/quickref.html)
+ - [日本語版](https://micropython-docs-ja.readthedocs.io/ja/latest/esp32/quickref.html)
+ - NeoPixelドライバが組み込まれてるのですぐ試せる。
+[→自分で書いたメモ](https://github.com/Naohiro2g/esp32-Projects/wiki/Neopixel-WS2801-by-MicroPython)
+
+### OTA, Over-The-Air Update
+
+OTAアップデートをGitHub.comのreleaseから最新版があるかチェックしてアップデートできちゃうライブラリ
+ - [説明記事 Over-The-Air Update via HTTPS](https://medium.com/@ronald.dehuysser/micropython-ota-updates-and-github-a-match-made-in-heaven-45fde670d4eb)
+ - [GitHub.comリポジトリ](https://github.com/rdehuyss/micropython-ota-updater)
 
 
-https://docs.micropython.org/en/latest/esp32/quickref.html
-
-https://micropython-docs-ja.readthedocs.io/ja/latest/esp32/quickref.html
-
-
- - Micro Python
-OTA: Over-The-Air Update via HTTPS
-
-https://medium.com/@ronald.dehuysser/micropython-ota-updates-and-github-a-match-made-in-heaven-45fde670d4eb
-
+### その他
 
  - ESP-IDF
  - Arduino IDE
