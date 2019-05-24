@@ -122,3 +122,8 @@ For a list of available modules, type help('modules')
 オンラインドキュメント
 
 http://docs.micropython.org/en/latest/
+
+
+参考
+https://kokensha.xyz/electronics/try-micropython-on-esp32/#i
+
