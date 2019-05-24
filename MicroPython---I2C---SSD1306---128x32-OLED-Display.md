@@ -1,21 +1,51 @@
 ## MicroPython / I2C / SSD1306 / 128x32 OLED Display
 
+SSD1306は、I2C、SPIの両方に対応している。Adafruitのライブラリも両対応。
+
+### I2C connection
+OLED Pin  |Name  |Remarks       |esp32 Function
+----------|------|--------------|---------------
+1 Brown   |GND   |Ground        |GND
+2 Red     |VCC   |+3.3V Power   |3V3
+3 Orange  |SCL   |Clock         |GPIO 21 (SCL)
+4 Yellow  |SDA   |Data          |GPIO 22 (SDA)
+
+
+### SPI connection
+OLED Pin  |Name  |Remarks       |esp32 Function
+----------|------|--------------|---------------
+1 Brown   |GND   |Ground        |GND
+2 Red     |VCC   |+3.3V Power   |3V3
+3 Orange  |SCL   |Clock         |GPIO 18 (SCLK)
+4 Yellow  |SDA   |MOSI          |GPIO 23 (MOSI)
+5 Green   |RES   |Reset         |GPIO 2
+6 Blue    |DC    |Data/Command  |GPIO 4
+7 Purple  |BLK   |Backlight     |GPIO 5
+
 
 https://www.aliexpress.com/item/0-91-inch-128x32-I2C-IIC-Serial-Blue-OLED-LCD-Display-Module-0-91-12832-SSD1306/32788923016.html?spm=a2g0s.9042311.0.0.27424c4dAdswoa
 
 
 https://www.instructables.com/id/MicroPython-on-an-ESP32-Board-With-Integrated-SSD1/
 
-
+## I2C接続、128x32ディスプレイ
 
 ```
 $ sudo pip3 install adafruit-ampy
 $ wget https://raw.githubusercontent.com/adafruit/micropython-adafruit-ssd1306/master/ssd1306.py
+このままでは動かない。Pinクラスのメソッド名を一括置換。
+high() -> on()
+low() -> off()
+https://docs.micropython.org/en/latest/library/machine.Pin.html
+
 $ ampy --port /dev/tty.SLAB_USBtoUART --baud 115200 put ssd1306.py
 
 
 import machine, ssd1306, time
-i2c = machine.I2C(scl=machine.Pin(21), sda=machine.Pin(22))
+from machine import Pin, I2C
+
+
+i2c = I2C(scl=Pin(21), sda=Pin(22))
 oled = ssd1306.SSD1306_I2C(128, 32, i2c)
 
 oled.fill(0)
@@ -120,5 +150,50 @@ oled.invert(0)   # 非反転表示へ
 oled.scroll(dx, dy) # スクロール
 # ただし、スクロールしたピクセル分を消さないと後に残る。
 oled.poweroff()  # 電源オフ
+
+```
+
+
+
+
+## SPI接続、128x64ディスプレイ
+
+### SPI connection
+OLED Pin  |Name  |Remarks       |esp32 Function
+----------|------|--------------|---------------
+1 Brown   |GND   |Ground        |GND
+2 Red     |VCC   |+3.3V Power   |3V3
+3 Orange  |SCL   |Clock         |GPIO 18 (SCLK)
+4 Yellow  |SDA   |MOSI          |GPIO 23 (MOSI)
+5 Green   |RES   |Reset         |GPIO 17
+6 Blue    |DC    |Data/Command  |GPIO 4
+7 Purple  |CS    |Chip Select   |GPIO 5
+
+(MISO: 19  未使用だけど、要設定)
+
+```
+import machine, ssd1306, time
+from machine import Pin, SPI
+
+# hardSPI, vspi   you cannot change pins to use
+vspi = SPI(2, baudrate=80000000, polarity=0, phase=0, bits=8, firstbit=0, sck=Pin(18), mosi=Pin(23), miso=Pin(19))
+
+oled = ssd1306.SSD1306_SPI(width=128, height=64, spi=vspi, dc=Pin(4), res=Pin(17), cs=Pin(5))
+
+
+# softSPI you can use any pins
+#spi = machine.SPI(baudrate=100000, polarity=1, phase=0, sck=Pin(18), mosi=Pin(23), miso=Pin(19))
+#oled = ssd1306.SSD1306_SPI(width=128, height=64, spi=spi, dc=machine.Pin(4), res=machine.Pin(17), cs=machine.Pin(5))
+
+oled.fill(0)
+oled.text('  MicroPython  ', 0, 0)
+oled.text(' in esp32 board', 0, 8)
+oled.text(' 128 x 64 OLED ', 0, 16)
+oled.text('SSD1306 Display', 0, 24)
+oled.text('  MicroPython  ', 0, 32)
+oled.text(' in esp32 board', 0, 40)
+oled.text(' 128 x 64 OLED ', 0, 48)
+oled.text('SSD1306 Display', 0, 56)
+oled.show()
 
 ```
