@@ -88,6 +88,8 @@ def scrollTest(t=20, x=1, y=0):
 # usage: scrollTest(1)
 
 ```
+
+```
 adafruit-ssd1306ライブラリの使い方
 
 # text()でフレームバッファに文字をレンダリングしておき、show()で更新。
@@ -118,6 +120,5 @@ oled.invert(0)   # 非反転表示へ
 oled.scroll(dx, dy) # スクロール
 # ただし、スクロールしたピクセル分を消さないと後に残る。
 oled.poweroff()  # 電源オフ
-
 
 ```
