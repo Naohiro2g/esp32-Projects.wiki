@@ -1,4 +1,4 @@
-## MicroPython / I2C / SSD1306 / 128x32 OLED Display
+## MicroPython / SSD1306 / 128x32 OLED Display
 
 SSD1306は、I2C、SPIの両方に対応している。Adafruitのライブラリも両対応。
 
@@ -28,15 +28,19 @@ https://www.aliexpress.com/item/0-91-inch-128x32-I2C-IIC-Serial-Blue-OLED-LCD-Di
 
 https://www.instructables.com/id/MicroPython-on-an-ESP32-Board-With-Integrated-SSD1/
 
-## I2C接続、128x32ディスプレイ
+# I2C接続、128x32ディスプレイ
 
 ```
 $ sudo pip3 install adafruit-ampy
-$ wget https://raw.githubusercontent.com/adafruit/micropython-adafruit-ssd1306/master/ssd1306.py
+# $ wget https://raw.githubusercontent.com/adafruit/micropython-adafruit-ssd1306/master/ssd1306.py
 このままでは動かない。Pinクラスのメソッド名を一括置換。
 high() -> on()
 low() -> off()
 https://docs.micropython.org/en/latest/library/machine.Pin.html
+value(1), value(0)でも良いかも。high(), low()は過去のバージョンにも見当たらない。はて？
+
+修正済みを使うと良い。
+$ wget https://raw.githubusercontent.com/Naohiro2g/micropython-adafruit-ssd1306/master/ssd1306.py
 
 $ ampy --port /dev/tty.SLAB_USBtoUART --baud 115200 put ssd1306.py
 
@@ -156,7 +160,7 @@ oled.poweroff()  # 電源オフ
 
 
 
-## SPI接続、128x64ディスプレイ
+# SPI接続、128x64ディスプレイ
 
 ### SPI connection
 OLED Pin  |Name  |Remarks       |esp32 Function
