@@ -1,6 +1,6 @@
 ## MicroPython / SSD1306 / 128x32 OLED Display
 
-SSD1306は、I2C、SPIの両方に対応している。Adafruitのライブラリも両対応。
+SSD1306は、I2C、SPIの両方に対応している。Adafruitのライブラリも両対応。SPIの方はバグがあるので修正。
 
 ### I2C connection
 OLED Pin  |Name  |Remarks       |esp32 Function
