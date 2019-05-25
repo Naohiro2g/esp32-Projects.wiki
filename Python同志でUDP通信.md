@@ -48,3 +48,17 @@ code:exec
  >>> wifi.do_connect()
  >>> import udpserv
 ```
+
+
+
+
+## Remote Sensors Protocol関連メモ
+
+http://qml.610t.org/FreeBSD/ScratchBSD.html
+https://scrapbox.io/BSD/うち、やっぱ、Scratch_Remote_Sensorが、むっちゃ好っきゃねん
+
+
+http://nomolk.hatenablog.com/entry/2018/07/09/223000
+https://gist.github.com/nomolk/78ecc63b7a564ac0cb15f206e05647fb
+
+
