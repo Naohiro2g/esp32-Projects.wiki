@@ -1,7 +1,9 @@
 UDP通信（はだメモ）
 
-PC上からESPにメッセージを送る
+### PC上からESPにメッセージを送る
+
 code:udpsend.py
+```
  import socket
  
  dstip = "192.168.11.5" #自分のESPのアドレスをみて変更する
@@ -10,12 +12,13 @@ code:udpsend.py
  
  sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
  sock.sendto(message, (dstip, dstport))
- 
+```
 
-ESP32用サーバプログラム
+### ESP32用サーバプログラム
 これの前に  `wifi.py` を呼ぶ必要がある
 
 code:udpserv.py
+```
  import usocket as socket
  from machine import Pin
  port = 8086
@@ -33,12 +36,15 @@ code:udpserv.py
      else:
          state = 0
      pin.value(state)
- 
+``` 
 
-実行方法：
-	udpserv.pyとwifi.pyをampyでputしておく．
-	teratermで Micropythonにログインして実行する
+### 実行方法：
+-	udpserv.pyとwifi.pyをampyでputしておく．
+-	teratermで Micropythonにログインして実行する
+
 code:exec
+```
  >>> import wifi
  >>> wifi.do_connect()
  >>> import udpserv
+```
