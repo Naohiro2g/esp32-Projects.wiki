@@ -1,6 +1,20 @@
 ## とりあえずつないでみる場合はこれ。
 screen /dev/tty.SLAB_USBtoUART 115200
 
+```
+まっさらの場合、REPLではなくてSSC、Simple Serial Commandのプロンプトが表示される。
+
+:>
+
+コマンド例
+reboot
+op -Q          # Query WiFi mode
+op -S -o 1     # STA     Station mode 
+op -S -o 2     # AP      Access Point mode
+op -S -o 3     # STA+AP 
+
+```
+
 ## ファームをダウンロード
 
 https://micropython.org/download#esp32
