@@ -7,15 +7,17 @@ Standard版とSPIRAMサポート版があり、Standard版には、安定板、�
 Standard firmware:
  - esp32-ppp-fix.bin (latest)
  - esp32-bluetooth.bin
+ - esp32-20190529-v1.11.bin
  - esp32-20190524-v1.10-382-g2762f323b.bin
  - esp32-20190125-v1.10.bin
  - esp32-20180511-v1.9.4.bin
 
 Firmware with SPIRAM support:
  - esp32spiram-20190524-v1.10-382-g2762f323b.bin (latest)
+ - esp32spiram-20190529-v1.11.bin
  - esp32spiram-20190125-v1.10.bin
 
-とりあえず、標準、メインブランチ最新版で良いでしょう。
+とりあえず、標準、安定版か、メインブランチ最新版で良いでしょう。
 
 
 ## ファームをESPボードに焼く 
@@ -118,6 +120,12 @@ For a list of available modules, type help('modules')
 
 ```
 
+## REPLから抜けるとき
+```
+CTRL-A K でReally kill this window [y/n] --> yで。
+```
+
+
 
 オンラインドキュメント
 
@@ -126,4 +134,3 @@ http://docs.micropython.org/en/latest/
 
 参考
 https://kokensha.xyz/electronics/try-micropython-on-esp32/#i
-
