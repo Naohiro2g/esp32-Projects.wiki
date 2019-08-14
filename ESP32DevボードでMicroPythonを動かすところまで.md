@@ -1,3 +1,6 @@
+## とりあえずつないでみる場合はこれ。
+screen /dev/tty.SLAB_USBtoUART 115200
+
 ## ファームをダウンロード
 
 https://micropython.org/download#esp32
