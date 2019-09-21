@@ -1,3 +1,4 @@
+```
 /*
   Blink
   sample code for esp32 dev board
@@ -29,3 +30,4 @@ void loop() {
     delay(t * 1);
   }
 }
+```
