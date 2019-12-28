@@ -9,7 +9,7 @@ Board Config
 *   Core Debug Level: None
  
 Programmer
-  * USBasp（設定できない？）
+* USBasp（設定できない？）
 
 
 環境別実績
@@ -17,11 +17,14 @@ Programmer
 Macは、以下の環境でコーディング、ESP32に書き込み可能。
 *  esp-idf
 *  Arduino IDE
-*  VS Code - Arduino
-*  VS Code - esp32-idf
+*  VS Code - PlatformIO - Arduino
+*  VS Code - PlatformIO - esp32-idf
  
 Windowsは、VS Code以外オッケー
 *  esp-idf / msys32
 *  Arduino IDE
-*  VS Code - arduino ダメ
-*  VS Code - esp32-idf ダメ
+*  VS Code - PlatformIO - Arduino 未確認
+*  VS Code - PlatformIO - esp32-idf 未確認
+
+WindowsのPlatformIOがhome開けない状態になったとき：
+.platformio/penvを消してみるべし。
