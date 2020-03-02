@@ -15,11 +15,13 @@ op -S -o 3     # STA+AP
 
 ```
 
-## ファームをダウンロード
+## MicroPythonのファームをダウンロード
 
 https://micropython.org/download#esp32
 
 Standard版とSPIRAMサポート版があり、Standard版には、安定板、最新版（メインブランチ、Bluetooth版、ppp-修正版など）がある。
+
+2020-03-02 ESP-IDF3.xベース版とESP-IDF4.xベース版がある。ただし、4.xベース版はWiFiが接続できない？
 
 Standard firmware:
  - esp32-ppp-fix.bin (latest)
@@ -34,7 +36,7 @@ Firmware with SPIRAM support:
  - esp32spiram-20190529-v1.11.bin
  - esp32spiram-20190125-v1.10.bin
 
-とりあえず、標準、安定版か、メインブランチ最新版で良いでしょう。
+とりあえず、標準ー安定版か、メインブランチー最新版で良いでしょう。
 
 
 ## ファームをESPボードに焼く 
