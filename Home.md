@@ -18,7 +18,7 @@
  - VS Code + Pymakr extension (for PyCom boards but also usable for others)
  - Thonny (active development)
  - mu-editor
- - uPyCraft IDE (made in China, no update in two years)
+ - uPyCraft IDE (made in China, no updates in two years)
 #### C++
  - ESP-IDF
  - Arduino IDE
