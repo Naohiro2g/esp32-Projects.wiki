@@ -11,9 +11,9 @@
 
 ### Development Environment
 #### tools
+ - ESP-IDF tool chain
  - esptool
  - ampy (Adafruit MicroPython Tool)
- - 
 #### MicroPython
  - VS Code + Pymakr extension (for PyCom boards but also usable for others)
  - Thonny (active development)
