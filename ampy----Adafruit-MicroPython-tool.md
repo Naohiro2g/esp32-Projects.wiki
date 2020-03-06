@@ -1,7 +1,7 @@
 - https://github.com/scientifichackers/ampy
 - https://pypi.org/project/adafruit-ampy/
 
-## install
+## installation
 ```
 sudo pip3 install adafruit-ampy
 ```
