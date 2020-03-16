@@ -23,6 +23,8 @@ Standard版とSPIRAMサポート版があり、Standard版には、安定板、�
 
 2020-03-02 ESP-IDF3.xベース版とESP-IDF4.xベース版がある。ただし、4.xベース版はWiFiが接続できない？
 
+2020-03-17 メモ 1.12からI2Cドライバーにハードウェア版が追加。
+
 Standard firmware:
  - esp32-ppp-fix.bin (latest)
  - esp32-bluetooth.bin
