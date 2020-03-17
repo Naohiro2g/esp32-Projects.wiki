@@ -24,6 +24,14 @@ Standard版とSPIRAMサポート版があり、Standard版には、安定板、�
 2020-03-02 ESP-IDF3.xベース版とESP-IDF4.xベース版がある。ただし、4.xベース版はWiFiが接続できない？
 
 2020-03-17 メモ 1.12からI2Cドライバーにハードウェア版が追加。
+i2c = I2C(0, scl=Pin(22), sda=Pin(21)) というように0か1を指定。ただし、デフォルトが謎設定のため、i2c = I2C(0)と書くと、scl=18, sda=19となる。
+
+
+#define I2C_0_DEFAULT_SCL (GPIO_NUM_18)
+#define I2C_0_DEFAULT_SDA (GPIO_NUM_19)
+#define I2C_1_DEFAULT_SCL (GPIO_NUM_25)
+#define I2C_1_DEFAULT_SDA (GPIO_NUM_26)
+
 
 Standard firmware:
  - esp32-ppp-fix.bin (latest)
