@@ -19,19 +19,22 @@ op -S -o 3     # STA+AP
 
 https://micropython.org/download#esp32
 
-Standard版とSPIRAMサポート版があり、Standard版には、安定板、最新版（メインブランチ、Bluetooth版、ppp-修正版など）がある。BluetoothかWiFi/PPPか選択式。
+Standard版とSPIRAMサポート版があり、Standard版には、安定板、最新版（メインブランチ、Bluetooth版、ppp-修正版など）がある。
 
-2020-03-02 ESP-IDF3.xベース版とESP-IDF4.xベース版がある。3.xベース版はBluetooth, WiFiが併用可になった。4.xベース版はWiFi/LAN/PPPが未実装。
+2020-03-02 ESP-IDF3.xベース版とESP-IDF4.xベース版がある。ただし、4.xベース版はWiFi/LAN/PPPが使えるバージョンがない。Bluetoothは使える。3.xベース版は、すべて使える。
 
-2020-03-17 メモ 1.12からI2Cドライバーにハードウェア版が追加。
-i2c = I2C(0, scl=Pin(22), sda=Pin(21)) というように0か1を指定。ただし、デフォルトが謎設定のため、i2c = I2C(0)と書くと、scl=18, sda=19となる。
+2020-03-17 メモ v1.12からI2Cドライバーにハードウェア版が追加。
 
+i2c = I2C(0, scl=Pin(22), sda=Pin(21)) というように0か1を指定。
 
+ただし、デフォルトが謎設定のため、i2c = I2C(0)と書くと、scl=18, sda=19となる。
+
+```
 #define I2C_0_DEFAULT_SCL (GPIO_NUM_18)
 #define I2C_0_DEFAULT_SDA (GPIO_NUM_19)
 #define I2C_1_DEFAULT_SCL (GPIO_NUM_25)
 #define I2C_1_DEFAULT_SDA (GPIO_NUM_26)
-
+```
 
 Standard firmware:
  - esp32-ppp-fix.bin (latest)
