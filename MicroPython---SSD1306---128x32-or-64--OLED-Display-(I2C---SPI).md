@@ -2,6 +2,12 @@
 
 SSD1306は、I2C、SPIの両方に対応している。Adafruitのライブラリも両対応。SPIの方はバグがあるので修正。
 
+https://www.aliexpress.com/item/0-91-inch-128x32-I2C-IIC-Serial-Blue-OLED-LCD-Display-Module-0-91-12832-SSD1306/32788923016.html?spm=a2g0s.9042311.0.0.27424c4dAdswoa
+
+https://www.instructables.com/id/MicroPython-on-an-ESP32-Board-With-Integrated-SSD1/
+
+# I2C接続
+
 ### I2C connection
 OLED Pin  |Name  |Remarks       |esp32 Function
 ----------|------|--------------|---------------
@@ -9,26 +15,6 @@ OLED Pin  |Name  |Remarks       |esp32 Function
 2 Red     |VCC   |+3.3V Power   |3V3
 3 Orange  |SCL   |Clock         |GPIO 22 (SCL)
 4 Yellow  |SDA   |Data          |GPIO 21 (SDA)
-
-
-### SPI connection
-OLED Pin  |Name  |Remarks       |esp32 Function
-----------|------|--------------|---------------
-1 Brown   |GND   |Ground        |GND
-2 Red     |VCC   |+3.3V Power   |3V3
-3 Orange  |SCL   |Clock         |GPIO 18 (SCLK)
-4 Yellow  |SDA   |MOSI          |GPIO 23 (MOSI)
-5 Green   |RES   |Reset         |GPIO 2
-6 Blue    |DC    |Data/Command  |GPIO 4
-7 Purple  |BLK   |Backlight     |GPIO 5
-
-
-https://www.aliexpress.com/item/0-91-inch-128x32-I2C-IIC-Serial-Blue-OLED-LCD-Display-Module-0-91-12832-SSD1306/32788923016.html?spm=a2g0s.9042311.0.0.27424c4dAdswoa
-
-
-https://www.instructables.com/id/MicroPython-on-an-ESP32-Board-With-Integrated-SSD1/
-
-# I2C接続
 
 ```
 $ sudo pip3 install adafruit-ampy
