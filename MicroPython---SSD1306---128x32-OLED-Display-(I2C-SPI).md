@@ -1,4 +1,4 @@
-## MicroPython / SSD1306 / 128x32 OLED Display
+## MicroPython / SSD1306 / 128x32/128x64 OLED Display
 
 SSD1306は、I2C、SPIの両方に対応している。Adafruitのライブラリも両対応。SPIの方はバグがあるので修正。
 
@@ -7,8 +7,8 @@ OLED Pin  |Name  |Remarks       |esp32 Function
 ----------|------|--------------|---------------
 1 Brown   |GND   |Ground        |GND
 2 Red     |VCC   |+3.3V Power   |3V3
-3 Orange  |SCL   |Clock         |GPIO 21 (SCL)
-4 Yellow  |SDA   |Data          |GPIO 22 (SDA)
+3 Orange  |SCL   |Clock         |GPIO 22 (SCL)
+4 Yellow  |SDA   |Data          |GPIO 21 (SDA)
 
 
 ### SPI connection
@@ -28,7 +28,7 @@ https://www.aliexpress.com/item/0-91-inch-128x32-I2C-IIC-Serial-Blue-OLED-LCD-Di
 
 https://www.instructables.com/id/MicroPython-on-an-ESP32-Board-With-Integrated-SSD1/
 
-# I2C接続、128x32ディスプレイ
+# I2C接続
 
 ```
 $ sudo pip3 install adafruit-ampy
@@ -45,11 +45,15 @@ $ wget https://raw.githubusercontent.com/Naohiro2g/micropython-adafruit-ssd1306/
 $ ampy --port /dev/tty.SLAB_USBtoUART --baud 115200 put ssd1306.py
 
 
+# I2C demo code 
+
 import machine, ssd1306, time
 from machine import Pin, I2C
 
 
-i2c = I2C(scl=Pin(21), sda=Pin(22))
+i2c = I2C(scl=Pin(22), sda=Pin(21))
+oled = ssd1306.SSD1306_I2C(128, 64, i2c)
+or
 oled = ssd1306.SSD1306_I2C(128, 32, i2c)
 
 oled.fill(0)
@@ -75,7 +79,7 @@ oled.show()
 
 5x7フォント、16文字x4行、下と右に1ピクセル空き。"\"でエスケープできる。
 
-え？、もう一行、出るのでは？という感じで、下の方が空いてる。
+128x32のディスプレイは、え？、もう一行、出るのでは？という感じで、下の方が空いてる。
 gjpqyは、下1ピクセルを使う。4はバグってる？　全体が1ピクセル右にズレて表示される。
 ```
 
@@ -176,6 +180,8 @@ OLED Pin  |Name  |Remarks       |esp32 Function
 (MISO: 19  未使用だけど、要設定)
 
 ```
+# SPI demo code
+
 import machine, ssd1306, time
 from machine import Pin, SPI
 
