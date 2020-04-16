@@ -33,7 +33,7 @@ ctrl-ak --> Really kill this window [y/n]
 yで抜ける。
 
 ## ファームウェアを探す Ver1.0用
-
+```
 開発はここで。
 https://github.com/micropython/micropython
 
@@ -45,6 +45,7 @@ double FP: v1.11-194-g3d02ebb4e (latest) ; v1.11 ; v1.10 ; v1.9.4 ; v1.9.3 ; v1.
 threading: v1.11-194-g3d02ebb4e (latest) ; v1.11 ; v1.10 ; v1.9.4 ; v1.9.3 ; v1.9.2 ;
 double FP + threading: v1.11-194-g3d02ebb4e (latest) ; v1.11 ; v1.10 ; v1.9.4 ; v1.9.3 ; v1.9.2 ;
 network: v1.11-194-g3d02ebb4e (latest) ; v1.11 ; v1.10 ; v1.9.4 ; v1.9.3 ; v1.9.2 ; v1.9.1 ; v1.9 ; v1.8.7 ;
+```
 
 色々種類があるが、わからない。。
 
