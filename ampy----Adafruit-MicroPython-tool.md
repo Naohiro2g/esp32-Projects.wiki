@@ -8,10 +8,20 @@ sudo pip3 install adafruit-ampy
 
 ## usage
 
+AMPY_DELAY=0.5 seems important.
+
 ```
 ampy --port=/dev/tty.SLAB_USBtoUART ls
 or
 export AMPY_PORT="/dev/tty.SLAB_USBtoUART"
+export AMPY_BAUD=115200
+export AMPY_DELAY=0.5
+
+env |grep AMPY
+AMPY_DELAY=0.5
+AMPY_PORT=/dev/tty.SLAB_USBtoUART
+AMPY_BAUD=115200
+
 ampy ls
 
 
