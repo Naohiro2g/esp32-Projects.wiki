@@ -1,3 +1,12 @@
+### USBポートは見えているが、resource busyになったら、
+
+screen -list
+残っているscreenセッションがあったら、復活して殺す。
+
+screen -r 1998
+
+ctrl-a k yes
+
 ## とりあえずつないでみる場合はこれ。
 screen /dev/tty.SLAB_USBtoUART 115200
 
